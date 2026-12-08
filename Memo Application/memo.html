@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>メモ機能（きのう）</title>
+
+    <link rel="icon" href="hint.ico" />
+    <link rel="stylesheet" href="css/memo.css" />
+  </head>
+
+  <body>
+    <div class="back">
+      <button id="btn99" type="button" onclick="history.back()">back</button>
+    </div>
+
+    <header>
+      <h1>メモ機能（きのう）</h1>
+      <h2>LocalStorage</h2>
+    </header>
+
+    <main>
+      <!-- Key入力欄 -->
+      <div class="field01">
+        <label for="textKey">Key:</label>
+        <textarea
+          id="textKey"
+          name="textKey"
+          rows="1"
+          cols="40"
+          autofocus
+          placeholder="キーを入力してください。"
+        ></textarea>
+      </div>
+
+      <!-- Memo入力欄 -->
+      <div class="field02">
+        <label for="textMemo">Memo:</label>
+        <textarea
+          id="textMemo"
+          name="textMemo"
+          rows="10"
+          cols="40"
+          placeholder="件名を入力してください。"
+        ></textarea>
+      </div>
+
+      <!-- 保存ボタン -->
+      <div class="btn-area">
+        <input id="save" type="button" class="btn" value="保存" />
+      </div>
+
+      <!-- Memo一覧 -->
+      <table class="tablesorter" id="table1">
+        <thead>
+          <tr>
+            <th class="width10">選択</th>
+            <th class="width30">キー</th>
+            <th class="width50">メモ</th>
+            <th class="width10">削除</th>
+          </tr>
+        </thead>
+
+        <tbody id="list"></tbody>
+      </table>
+
+      <!-- データ操作ボタン -->
+      <div class="btn-area">
+        <input id="select" type="button" class="btn" value="選択" />
+        <input id="delete" type="button" class="btn" value="削除" />
+        <input id="allClear" type="button" class="btn" value="全て削除" />
+      </div>
+    </main>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+
+    <!-- TableSorter -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tablesorter/2.31.1/js/jquery.tablesorter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tablesorter/2.31.1/js/extras/jquery.metadata.min.js"></script>
+
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/promise-polyfill@7.1.0/dist/promise.min.js"></script>
+
+    <!-- Memo app -->
+    <script src="js/memo.js"></script>
+  </body>
+</html>
