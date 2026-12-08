@@ -1,76 +1,76 @@
 @charset "UTF-8";
 
-/* Base */
+/* ===== MY APPS: compact one-screen layout ===== */
 * {
   box-sizing: border-box;
 }
 
 html,
 body {
-  margin: 0;
   width: 100%;
-  min-height: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   font-family: sans-serif;
 }
 
 body {
   background: #1d1d1d;
-  overflow-x: hidden;
-}
-
-/* Apply the one-screen layout only to the MY APPS page */
-body:has(.menu) {
-  height: 100vh;
-  height: 100svh;
   overflow: hidden;
 }
 
-body:has(.menu) .phone {
+/* Main page */
+.phone {
   width: 100%;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
   min-height: 0;
-  padding: 8px 12px 10px;
-  margin: 0 auto;
+  margin: 0;
+  padding: 8px 12px;
   background: #fff;
   border-radius: 0;
   box-shadow: none;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
 }
 
-body:has(.menu) h1 {
-  flex: 0 0 auto;
+/* Keep the heading visible at the top */
+.phone h1 {
   display: block;
-  visibility: visible;
-  position: relative;
-  z-index: 1;
-  margin: 0 0 8px;
+  flex: 0 0 34px;
+  height: 34px;
+  margin: 0;
   padding: 0;
   color: #111;
   text-align: center;
-  font-size: clamp(18px, 4vw, 26px);
-  line-height: 1.15;
+  font-size: 24px;
+  line-height: 34px;
 }
 
-/* Exactly five compact rows for ten app cards */
-body:has(.menu) .menu {
-  flex: 1 1 auto;
-  min-height: 0;
+/* 2 columns x 5 rows; grid height is deliberately capped */
+.menu {
   width: 100%;
+  height: min( calc(100% - 42px), 560px );
+  max-height: 560px;
+  flex: 0 1 560px;
+  min-height: 0;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(5, minmax(0, 1fr));
-  gap: 7px 9px;
+  gap: 8px;
+  align-content: start;
   overflow: hidden;
 }
 
-body:has(.menu) .app {
+/* Compact app cards */
+.app {
   min-width: 0;
   min-height: 0;
-  padding: 4px;
-  border-radius: 13px;
+  padding: 5px;
+  border-radius: 14px;
   background: #f5f5f5;
   color: #000;
   text-align: center;
@@ -79,13 +79,14 @@ body:has(.menu) .app {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-body:has(.menu) .app img {
+.app img {
   display: block;
-  width: clamp(30px, 7vw, 44px);
-  height: clamp(30px, 7vw, 44px);
+  width: 42px;
+  height: 42px;
   max-width: 100%;
   object-fit: contain;
   flex: 0 0 auto;
@@ -93,41 +94,23 @@ body:has(.menu) .app img {
   animation: iconStart 0.7s ease-out backwards;
 }
 
-body:has(.menu) .app p {
+.app p {
   margin: 4px 0 0;
-  font-size: clamp(11px, 2.8vw, 15px);
-  line-height: 1.1;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.15;
 }
 
-body:has(.menu) .app:hover {
+.app:hover {
   background: #d7f0ff;
-  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
-body:has(.menu) .app:hover img {
+.app:hover img {
   transform: scale(1.06);
 }
 
-/* Staggered icon entrance */
-body:has(.menu) .app:nth-child(1) img { animation-delay: 0.05s; }
-body:has(.menu) .app:nth-child(2) img { animation-delay: 0.1s; }
-body:has(.menu) .app:nth-child(3) img { animation-delay: 0.15s; }
-body:has(.menu) .app:nth-child(4) img { animation-delay: 0.2s; }
-body:has(.menu) .app:nth-child(5) img { animation-delay: 0.25s; }
-body:has(.menu) .app:nth-child(6) img { animation-delay: 0.3s; }
-body:has(.menu) .app:nth-child(7) img { animation-delay: 0.35s; }
-body:has(.menu) .app:nth-child(8) img { animation-delay: 0.4s; }
-body:has(.menu) .app:nth-child(9) img { animation-delay: 0.45s; }
-body:has(.menu) .app:nth-child(10) img { animation-delay: 0.5s; }
-
-@keyframes iconStart {
-  0% { transform: scale(0) rotate(-15deg); }
-  60% { transform: scale(1.12) rotate(6deg); }
-  80% { transform: scale(0.96) rotate(-3deg); }
-  100% { transform: scale(1) rotate(0); }
-}
-
-/* Keep styles for the other app/content pages unchanged */
+/* Keep other app page components styled */
 .content {
   background: #f5f5f5;
   padding: 20px;
@@ -152,35 +135,94 @@ body:has(.menu) .app:nth-child(10) img { animation-delay: 0.5s; }
   transform: scale(1.05);
 }
 
-@media (max-height: 650px) {
-  body:has(.menu) .phone {
-    padding-top: 5px;
-    padding-bottom: 6px;
+/* Icon entrance */
+.app:nth-child(1) img { animation-delay: 0.05s; }
+.app:nth-child(2) img { animation-delay: 0.1s; }
+.app:nth-child(3) img { animation-delay: 0.15s; }
+.app:nth-child(4) img { animation-delay: 0.2s; }
+.app:nth-child(5) img { animation-delay: 0.25s; }
+.app:nth-child(6) img { animation-delay: 0.3s; }
+.app:nth-child(7) img { animation-delay: 0.35s; }
+.app:nth-child(8) img { animation-delay: 0.4s; }
+.app:nth-child(9) img { animation-delay: 0.45s; }
+.app:nth-child(10) img { animation-delay: 0.5s; }
+
+@keyframes iconStart {
+  0% { transform: scale(0) rotate(-15deg); }
+  60% { transform: scale(1.12) rotate(6deg); }
+  80% { transform: scale(0.96) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Narrow screens */
+@media (max-width: 600px) {
+  .phone {
+    padding: 6px 8px;
   }
 
-  body:has(.menu) h1 {
-    font-size: 18px;
-    margin-bottom: 5px;
+  .phone h1 {
+    flex-basis: 30px;
+    height: 30px;
+    font-size: 21px;
+    line-height: 30px;
   }
 
-  body:has(.menu) .menu {
-    gap: 5px 7px;
+  .menu {
+    height: min(calc(100% - 36px), 560px);
+    flex-basis: 560px;
+    gap: 6px;
   }
 
-  body:has(.menu) .app img {
+  .app {
+    padding: 3px;
+    border-radius: 11px;
+  }
+
+  .app img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .app p {
+    margin-top: 3px;
+    font-size: 12px;
+  }
+}
+
+/* Very short screens */
+@media (max-height: 620px) {
+  .phone {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .phone h1 {
+    flex-basis: 26px;
+    height: 26px;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .menu {
+    height: min(calc(100% - 30px), 500px);
+    flex-basis: 500px;
+    gap: 5px;
+  }
+
+  .app img {
     width: 30px;
     height: 30px;
   }
 
-  body:has(.menu) .app p {
+  .app p {
     font-size: 11px;
     margin-top: 2px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:has(.menu) .app,
-  body:has(.menu) .app img {
+  .app,
+  .app img {
     animation: none;
     transition: none;
   }
