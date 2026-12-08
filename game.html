@@ -1,23 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Game Center</title>
 
     <link rel="stylesheet" href="style.css" />
 
-    <title>Game</title>
+    <style>
+      .game-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .game-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 160px;
+        padding: 15px;
+        background: white;
+        border-radius: 15px;
+        text-decoration: none;
+        color: black;
+        transition: 0.3s;
+      }
+
+      .game-card:hover {
+        background: #d7f0ff;
+        transform: translateY(-5px);
+      }
+
+      .game-icon {
+        font-size: 45px;
+        margin-bottom: 10px;
+      }
+
+      .game-card h3 {
+        margin: 5px 0;
+      }
+
+      .game-card p {
+        font-size: 13px;
+        color: #666;
+        margin: 5px 0;
+      }
+    </style>
   </head>
 
   <body>
     <div class="phone">
-      <h1>Game</h1>
+      <h1>🎮 GAME CENTER</h1>
 
       <div class="content">
-        <p>🧩 Puzzle Game</p>
+        <p style="text-align: center">Choose Your Game!</p>
 
-        <p>🐍 Snake</p>
+        <div class="game-list">
+          <!-- Caro Game -->
+          <a href="caro.html" class="game-card">
+            <div class="game-icon">⭕</div>
+            <h3>Tic Tac Toe</h3>
+            <p>Let's play Caro!</p>
+          </a>
 
-        <p>🎮 Mini Arcade</p>
+          <!-- Guess Time Game -->
+          <a href="guess_time.html" class="game-card">
+            <div class="game-icon">⏰</div>
+            <h3>Guess Time</h3>
+            <p>Guess the correct time!</p>
+          </a>
+        </div>
       </div>
 
       <a href="index.html" class="back"> ← Back Home </a>

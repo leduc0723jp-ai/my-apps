@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Game Center</title>
+
+    <!-- CSS chung -->
+    <link rel="stylesheet" href="../style.css" />
+
+    <style>
+      .content {
+        padding: 20px;
+      }
+
+      .game-intro {
+        text-align: center;
+        font-size: 15px;
+        color: #666;
+        margin: 5px 0 20px;
+      }
+
+      .game-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+
+      .game-card {
+        min-width: 0;
+        min-height: 190px;
+        padding: 20px 12px;
+        background: white;
+        border-radius: 18px;
+        text-decoration: none;
+        color: #222;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        transition: 0.3s ease;
+      }
+
+      .game-card:hover {
+        background: #d7f0ff;
+        transform: translateY(-6px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .game-icon {
+        font-size: 55px;
+        margin-bottom: 12px;
+      }
+
+      .game-card h3 {
+        margin: 5px 0;
+        font-size: 18px;
+      }
+
+      .game-card p {
+        font-size: 13px;
+        color: #777;
+        margin: 5px 0;
+        text-align: center;
+      }
+
+      .game-number {
+        font-size: 11px;
+        color: #999;
+        margin-bottom: 5px;
+      }
+
+      @media (max-width: 480px) {
+        .game-list {
+          grid-template-columns: 1fr;
+        }
+
+        .game-card {
+          min-height: 145px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="phone">
+      <h1>🎮 GAME CENTER</h1>
+
+      <div class="content">
+        <p class="game-intro">Choose Your Game!</p>
+
+        <div class="game-list">
+          <!-- Game 01: Caro -->
+          <a href="Caro/caro.html" class="game-card">
+            <span class="game-number">GAME 01</span>
+
+            <div class="game-icon">⭕</div>
+
+            <h3>Tic Tac Toe</h3>
+
+            <p>Let's play Caro!</p>
+          </a>
+
+          <!-- Game 02: Guess Time -->
+          <a href="Time_guessing_quiz/timeguess.html" class="game-card">
+            <span class="game-number">GAME 02</span>
+
+            <div class="game-icon">⏰</div>
+
+            <h3>Guess Time</h3>
+
+            <p>Guess the correct time!</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Back Home -->
+      <a href="../index.html" class="back"> ← Back Home </a>
+    </div>
+  </body>
+</html>
